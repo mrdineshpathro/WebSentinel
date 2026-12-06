@@ -272,10 +272,13 @@ Every optional component is skipped gracefully when its toolchain is missing —
 
 ## 🗺️ Roadmap
 
-Planned passive security & automation enhancements:
-- **Phase 1:** SRI checks, `/.well-known/security.txt`, CORS audit, Markdown/CSV/SARIF exports, Nginx/Apache remediation snippets, `--targets-file`.
-- **Phase 2:** Async `httpx` engine, DNS/Email module (SPF/DMARC/CAA/DNSSEC), OCSP stapling & CT checks, `--crawl` integration.
-- **Phase 3:** YAML policy-as-code, OWASP/PCI compliance mapping, GitHub Actions + SARIF, Slack/Discord webhooks, local web dashboard.
+Planned passive security, compliance, and automation enhancements:
+
+- **🔐 Deep TLS & Network:** TLS 1.3 0-RTT detection, elliptic curve & RSA audit, OCSP stapling, CT SCT checks, HTTP/3 `Alt-Svc`, IPv4/IPv6 parity, handshake latency breakdown.
+- **🛡️ Advanced Headers & APIs:** GraphQL/REST passive config checks, rate-limit headers, CSP `trusted-types` & `upgrade-insecure-requests`, `Server-Timing` leak checks.
+- **🧩 Client-Side & Supply Chain:** Third-party JS risk inventory, SRI enforcement, `Content-Security-Policy-Report-Only` diffing, font/media mixed-content checks.
+- **⚡ Automation & CI/CD:** Async `httpx` engine, `--file targets.txt` batch scanning, `watch` mode, official GitHub Action, Docker image, SARIF/JUnit/Markdown/CSV exports, auto-generated Nginx/Apache/Vercel config patches.
+- **📊 Compliance & Enterprise:** OWASP Top 10 / ASVS / PCI-DSS v4.0 mapping, executive PDF cover pages, white-label branding, side-by-side HTML diff viewer, plugin hook API.
 
 ---
 
