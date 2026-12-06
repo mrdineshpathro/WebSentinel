@@ -272,13 +272,13 @@ Every optional component is skipped gracefully when its toolchain is missing —
 
 ## 🗺️ Roadmap
 
-Planned passive security, compliance, and automation enhancements:
+Planned passive security, remediation, and automation enhancements:
 
-- **🔐 Deep TLS & Network:** TLS 1.3 0-RTT detection, elliptic curve & RSA audit, OCSP stapling, CT SCT checks, HTTP/3 `Alt-Svc`, IPv4/IPv6 parity, handshake latency breakdown.
-- **🛡️ Advanced Headers & APIs:** GraphQL/REST passive config checks, rate-limit headers, CSP `trusted-types` & `upgrade-insecure-requests`, `Server-Timing` leak checks.
-- **🧩 Client-Side & Supply Chain:** Third-party JS risk inventory, SRI enforcement, `Content-Security-Policy-Report-Only` diffing, font/media mixed-content checks.
-- **⚡ Automation & CI/CD:** Async `httpx` engine, `--file targets.txt` batch scanning, `watch` mode, official GitHub Action, Docker image, SARIF/JUnit/Markdown/CSV exports, auto-generated Nginx/Apache/Vercel config patches.
-- **📊 Compliance & Enterprise:** OWASP Top 10 / ASVS / PCI-DSS v4.0 mapping, executive PDF cover pages, white-label branding, side-by-side HTML diff viewer, plugin hook API.
+- **🧠 Smart Remediation & Config Generation:** `websentinel fix` (ready-to-paste Nginx, Apache, Caddy, Cloudflare, Vercel, Netlify, Express configs), automatic starter CSP builder, effort-vs-impact quick wins.
+- **🌐 Cloud, CDN & Edge Intelligence:** Cloudflare/Akamai/Fastly/CloudFront posture checks, linked cloud-storage CORS audit, HTTP/2 vs HTTP/3 (`Alt-Svc`) & IPv4/IPv6 parity.
+- **🔍 Passive Recon & Surface Mapping:** `/.well-known/security.txt` (RFC 9116), `robots.txt`, `sitemap.xml`, `manifest.json`, tech-stack fingerprinting, `--crawl` multi-page scanning via `tools/crawler.go`.
+- **📊 Continuous Monitoring & Team Workflows:** `websentinel ui` local web dashboard, `websentinel watch` with Slack/Discord/Teams alerts, `.websentinel.yml` policy-as-code, SARIF output for GitHub Security.
+- **⚡ Performance & Extensibility:** Async `httpx.AsyncClient` batch engine (`--targets-file`), drop-in Python/Rust plugin API, official Docker image with WeasyPrint.
 
 ---
 
