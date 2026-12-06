@@ -1,0 +1,9 @@
+[package]
+name = "websentinel-rust-checker"
+version = "1.0.0"
+edition = "2021"
+description = "Optional dependency-free Rust header checker for WebSentinel"
+license = "MIT"
+
+[dependencies]
+# Intentionally empty: std-only so it builds anywhere `cargo` exists.
