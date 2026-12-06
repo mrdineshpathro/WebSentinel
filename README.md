@@ -13,8 +13,6 @@
 
 <p align="center"><b>🔍 Website Security Configuration Auditor</b> for Kali Linux &amp; Termux</p>
 
-![WebSentinel Logo](logo.png)
-
 ## 👨‍💻 Author
 
 - 🐙 **GitHub:** [@mrdineshpathro](https://github.com/mrdineshpathro)
