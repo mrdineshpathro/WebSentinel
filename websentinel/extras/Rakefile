@@ -1,0 +1,42 @@
+# Rakefile — Ruby tasks for WebSentinel test, lint and build.
+#
+# Usage:  rake test | rake lint | rake build | rake default
+# Requires ruby + rake (`gem install rake`). All tasks shell out to the
+# Python toolchain; missing tools fail with a clear message.
+
+desc 'Run the pytest suite'
+task :test do
+  sh 'python3 -m pytest tests/ -q'
+end
+
+desc 'Lint Python sources (compileall + pyflakes if available)'
+task :lint do
+  sh 'python3 -m compileall -q websentinel tests'
+  if system('python3 -m pyflakes --version >/dev/null 2>&1')
+    sh 'python3 -m pyflakes websentinel tests'
+  else
+    warn 'pyflakes not installed; compileall only. pip install pyflakes'
+  end
+end
+
+desc 'Build optional native components when toolchains are present'
+task :build do
+  if File.exist?('/usr/bin/cc') || system('which cc >/dev/null 2>&1')
+    sh 'cc -O2 -o websentinel/native/tlscheck websentinel/native/tlscheck.c -lssl -lcrypto'
+  else
+    warn 'cc not found: skipping native tlscheck (Python fallback applies)'
+  end
+  if system('which go >/dev/null 2>&1')
+    sh 'go build -o websentinel/tools/crawler websentinel/tools/crawler.go'
+  else
+    warn 'go not found: skipping crawler (optional)'
+  end
+  if system('which cargo >/dev/null 2>&1')
+    sh 'cargo build --release --manifest-path websentinel/plugins/Cargo.toml'
+  else
+    warn 'cargo not found: skipping Rust checker (optional)'
+  end
+end
+
+desc 'Full check: lint + test'
+task default: %i[lint test]

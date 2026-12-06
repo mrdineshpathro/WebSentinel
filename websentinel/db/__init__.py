@@ -1,0 +1,1 @@
+"""SQLite scan-history storage."""

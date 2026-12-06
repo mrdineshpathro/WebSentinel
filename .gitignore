@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.websentinel/
+*.db
+websentinel-report.*
+report.html
+report.pdf
+scan.json
+old.json
+new.json
